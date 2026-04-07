@@ -1,0 +1,145 @@
+{% extends 'notes/base.html' %}
+
+{% block content %}
+<style>
+    .notes-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 2rem;
+    }
+
+    .note-card {
+        background-color: var(--paper-bg);
+        border-radius: 8px;
+        padding: 1.5rem;
+        box-shadow: var(--card-shadow);
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .note-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4px;
+        height: 100%;
+        background-color: var(--accent-color);
+        opacity: 0.7;
+    }
+
+    .note-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    }
+
+    .note-title {
+        font-family: 'Caveat', 'Noto Serif Devanagari', cursive;
+        font-size: 1.8rem;
+        margin-top: 0;
+        margin-bottom: 0.5rem;
+        color: var(--text-color);
+        line-height: 1.2;
+    }
+
+    .note-meta {
+        font-size: 0.8rem;
+        color: #7f8c8d;
+        margin-bottom: 1rem;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .note-category {
+        background-color: #f0f4f8;
+        padding: 0.1rem 0.5rem;
+        border-radius: 10px;
+        font-weight: 600;
+        color: var(--accent-color);
+    }
+
+    .note-content {
+        margin-bottom: 1.5rem;
+        font-size: 1rem;
+        line-height: 1.6;
+        color: #34495e;
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        line-clamp: 4;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        flex-grow: 1;
+    }
+
+    .note-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.5rem;
+        border-top: 1px solid #eee;
+        padding-top: 1rem;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        background-color: white;
+        border-radius: 12px;
+        box-shadow: var(--card-shadow);
+    }
+
+    .empty-icon {
+        font-size: 4rem;
+        color: #bdc3c7;
+        margin-bottom: 1rem;
+    }
+</style>
+
+<form class="search-form" method="GET" action="{% url 'home' %}">
+    <input type="text" name="q" class="search-input" placeholder="Search by title, content, or category..." value="{{ query }}">
+    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-search"></i> Search</button>
+    {% if query %}
+        <a href="{% url 'home' %}" class="btn btn-secondary">Clear</a>
+    {% endif %}
+</form>
+
+{% if notes %}
+<div class="notes-grid">
+    {% for note in notes %}
+    <div class="note-card">
+        <h2 class="note-title">{{ note.title }}</h2>
+        <div class="note-meta">
+            <span><i class="fa-regular fa-clock"></i> {{ note.updated_at|date:"M d, Y" }}</span>
+            {% if note.category %}
+                <span class="note-category">{{ note.category }}</span>
+            {% endif %}
+        </div>
+        <div class="note-content">
+            {{ note.content|linebreaksbr }}
+        </div>
+        <div class="note-actions">
+            <a href="{% url 'view_note' note.id %}" class="btn btn-small btn-primary" title="View"><i class="fa-regular fa-eye"></i></a>
+            <a href="{% url 'edit_note' note.id %}" class="btn btn-small btn-secondary" title="Edit"><i class="fa-regular fa-pen-to-square"></i></a>
+            <a href="{% url 'delete_note' note.id %}" class="btn btn-small btn-danger" title="Delete"><i class="fa-regular fa-trash-can"></i></a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <div class="empty-icon"><i class="fa-solid fa-book-journal-whills"></i></div>
+    {% if query %}
+        <h2>No notes found</h2>
+        <p>Try adjusting your search query.</p>
+    {% else %}
+        <h2>Your notebook is empty</h2>
+        <p>Start writing your first story or poem today!</p>
+        <br>
+        <a href="{% url 'add_note' %}" class="btn btn-primary">Create Note</a>
+    {% endif %}
+</div>
+{% endif %}
+
+{% endblock %}

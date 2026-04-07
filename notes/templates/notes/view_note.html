@@ -1,0 +1,28 @@
+{% extends 'notes/base.html' %}
+
+{% block content %}
+<div class="paper">
+    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 2rem; border-bottom: 2px dashed rgba(0,0,0,0.1); padding-bottom: 1rem;">
+        <div>
+            <h1 style="font-family: 'Caveat', 'Noto Serif Devanagari', cursive; font-size: 3rem; margin-top: 0; margin-bottom: 0.5rem; color: var(--text-color);">{{ note.title }}</h1>
+            <div style="font-size: 0.9rem; color: #7f8c8d; display: flex; gap: 1rem; align-items: center;">
+                <span><i class="fa-regular fa-clock"></i> {{ note.updated_at|date:"F d, Y P" }}</span>
+                {% if note.category %}
+                    <span style="background-color: #f0f4f8; padding: 0.2rem 0.6rem; border-radius: 12px; font-weight: 600; color: var(--accent-color);">{{ note.category }}</span>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div style="display: flex; gap: 0.5rem;">
+            <a href="{% url 'edit_note' note.id %}" class="btn btn-secondary"><i class="fa-regular fa-pen-to-square"></i></a>
+            <a href="{% url 'delete_note' note.id %}" class="btn btn-danger"><i class="fa-regular fa-trash-can"></i></a>
+        </div>
+    </div>
+    
+    <div style="font-size: 1.2rem; line-height: 2rem; color: #34495e; min-height: 200px; white-space: pre-wrap;">{{ note.content }}</div>
+    
+    <div style="margin-top: 3rem; text-align: center;">
+        <a href="{% url 'home' %}" class="btn btn-primary"><i class="fa-solid fa-arrow-left"></i> Back to Notebook</a>
+    </div>
+</div>
+{% endblock %}

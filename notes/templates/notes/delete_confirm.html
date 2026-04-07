@@ -1,0 +1,21 @@
+{% extends 'notes/base.html' %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 4rem auto; text-align: center; background: white; padding: 3rem; border-radius: 8px; box-shadow: var(--card-shadow);">
+    <i class="fa-solid fa-triangle-exclamation" style="font-size: 4rem; color: #e74c3c; margin-bottom: 1.5rem;"></i>
+    <h2 style="font-family: 'Caveat', 'Noto Serif Devanagari', cursive; font-size: 2.5rem; margin-top: 0;">Delete Note?</h2>
+    
+    <p style="font-size: 1.1rem; margin-bottom: 2rem;">
+        Are you sure you want to delete the note <strong>"{{ note.title }}"</strong>?<br>
+        This action cannot be undone.
+    </p>
+    
+    <form method="POST">
+        {% csrf_token %}
+        <div style="display: flex; gap: 1rem; justify-content: center;">
+            <a href="{% url 'home' %}" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-danger"><i class="fa-solid fa-trash-can"></i> Yes, Delete Note</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

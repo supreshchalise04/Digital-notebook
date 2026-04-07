@@ -1,0 +1,38 @@
+{% extends 'notes/base.html' %}
+
+{% block content %}
+<div class="paper">
+    <h1 style="font-family: 'Caveat', 'Noto Serif Devanagari', cursive; font-size: 2.5rem; margin-top: 0;">{{ title }}</h1>
+    
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        
+        <div style="margin-bottom: 1.5rem;">
+            {{ form.title }}
+            {% if form.title.errors %}
+                <div style="color: #e74c3c; font-size: 0.85rem;">{{ form.title.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div style="margin-bottom: 1.5rem;">
+            {{ form.category }}
+            {% if form.category.errors %}
+                <div style="color: #e74c3c; font-size: 0.85rem;">{{ form.category.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div style="margin-bottom: 2rem;">
+            {{ form.content }}
+            {% if form.content.errors %}
+                <div style="color: #e74c3c; font-size: 0.85rem;">{{ form.content.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+            <a href="{% url 'home' %}" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-save"></i> Save</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
